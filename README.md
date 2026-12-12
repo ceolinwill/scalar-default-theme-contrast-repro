@@ -2,7 +2,7 @@
 
 With `theme: "default"`, `@scalar/api-reference` 1.88.0 draws muted text (`--scalar-color-3`) and several HTTP method labels below the 4.5:1 contrast WCAG 1.4.3 asks for. axe-core reports `color-contrast` (serious) on a plain page with a small OpenAPI document: the server description, the unselected client library tabs and the POST, PUT, PATCH and DELETE labels in the operations list. The server URL in the introduction card also fails `scrollable-region-focusable` (serious) when it is longer than the card, because its `overflow-x-auto` span can't take keyboard focus.
 
-Issue: (link added after filing)
+Issue: https://github.com/scalar/scalar/issues/11512
 
 ## Reproduction
 
