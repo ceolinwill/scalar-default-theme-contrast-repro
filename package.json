@@ -1,0 +1,18 @@
+{
+  "name": "scalar-default-theme-contrast-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "playwright install chromium",
+    "repro": "node tokens.mjs; node contrast.mjs",
+    "tokens": "node tokens.mjs",
+    "axe": "node contrast.mjs",
+    "repro:with-fix": "node tokens.mjs --with-fix; node contrast.mjs --with-fix",
+    "serve": "node server.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@scalar/api-reference": "1.88.0",
+    "playwright": "1.66.0"
+  }
+}

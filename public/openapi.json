@@ -1,0 +1,36 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Bookshop API", "version": "1.0.0", "description": "Manage books, authors and orders in a small example shop." },
+  "servers": [{ "url": "https://sandbox.eu-central-1.api.bookshop.example.com/v1", "description": "API v1" }],
+  "components": {
+    "securitySchemes": { "bearerAuth": { "type": "http", "scheme": "bearer" } },
+    "schemas": {
+      "Book": { "type": "object", "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "authorId": { "type": "string" } } },
+      "Author": { "type": "object", "properties": { "id": { "type": "string" }, "name": { "type": "string" } } },
+      "Order": { "type": "object", "properties": { "id": { "type": "string" }, "bookIds": { "type": "array", "items": { "type": "string" } } } }
+    }
+  },
+  "security": [{ "bearerAuth": [] }],
+  "tags": [{ "name": "Books" }, { "name": "Authors" }, { "name": "Orders" }],
+  "paths": {
+    "/books": {
+      "get": { "tags": ["Books"], "summary": "List books", "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Book" } } } } } } },
+      "post": { "tags": ["Books"], "summary": "Create a book", "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Book" } } } }, "responses": { "201": { "description": "Created" } } }
+    },
+    "/books/{id}": {
+      "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+      "get": { "tags": ["Books"], "summary": "Get a book", "responses": { "200": { "description": "OK" } } },
+      "put": { "tags": ["Books"], "summary": "Replace a book", "responses": { "200": { "description": "OK" } } },
+      "patch": { "tags": ["Books"], "summary": "Update a book", "responses": { "200": { "description": "OK" } } },
+      "delete": { "tags": ["Books"], "summary": "Delete a book", "responses": { "204": { "description": "Deleted" } } }
+    },
+    "/authors": {
+      "get": { "tags": ["Authors"], "summary": "List authors", "responses": { "200": { "description": "OK" } } },
+      "post": { "tags": ["Authors"], "summary": "Create an author", "responses": { "201": { "description": "Created" } } }
+    },
+    "/orders": {
+      "get": { "tags": ["Orders"], "summary": "List orders", "responses": { "200": { "description": "OK" } } },
+      "post": { "tags": ["Orders"], "summary": "Place an order", "responses": { "201": { "description": "Created" } } }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API reference</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // The ESM standalone build that https://cdn.jsdelivr.net/npm/@scalar/api-reference/esm.js loads,
+      // served from node_modules so the version is pinned by package-lock.json.
+      import { createApiReference } from "/scalar/standalone.esm.js";
+      const overrides = JSON.parse(new URLSearchParams(location.search).get("config") ?? "{}");
+      createApiReference("#app", { url: "/openapi.json", theme: "default", ...overrides });
+    </script>
+  </body>
+</html>
